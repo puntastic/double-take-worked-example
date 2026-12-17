@@ -1,0 +1,45 @@
+{
+  "specimen": "Double Take: fixed synthetic rain and identity checks",
+  "rain": {
+    "source_rule": {
+      "status": "supplied synthetic example rule",
+      "timestamp_marks": "end_of_hour",
+      "qualifying_day": "strictly_more_than_6_mm"
+    },
+    "input": {
+      "non_midnight_totals_mm": [4, 7],
+      "midnight_readings_mm": [2, 2, 2],
+      "changed_middle_midnight_mm": 3
+    },
+    "expected": {
+      "baseline_end_strict": [6, 9, 15, 1],
+      "baseline_beginning_strict": [6, 9, 15, 1],
+      "changed_end_strict": [7, 9, 16, 2],
+      "changed_beginning_inclusive": [6, 10, 16, 2],
+      "changed_beginning_strict": [6, 10, 16, 1],
+      "baseline_beginning_inclusive_count": 2
+    }
+  },
+  "identity": {
+    "source_rule": {
+      "status": "supplied synthetic example rule",
+      "pairing": "same_record_id_observed_at_both_visits",
+      "missing_measurement_id": "unverified"
+    },
+    "input": {
+      "columns": ["record_id", "first_mm", "second_mm"],
+      "rows": [["A", 18, null], ["B", 30, 24], ["C", null, 30]],
+      "reordered_ids": ["A", "C", "B"],
+      "changed_c_second_mm": 24
+    },
+    "expected": {
+      "linked_rows": [["B", 30, 24]],
+      "matched_source_ids": ["B", "B"],
+      "last_values": [30, 30],
+      "reordered_last_values": [30, 24],
+      "changed_last_values": [30, 24],
+      "changed_last_source_ids": ["B", "C"],
+      "row_label_only": "unverified"
+    }
+  }
+}
