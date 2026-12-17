@@ -81,6 +81,8 @@ provenance.
 
 ## What existed, and what was prepared now
 
+This example was prepared through Kestrel’s AI-assisted project, using the existing synthetic checks.
+
 The rain and identity assertion expressions, functions and synthetic values
 already existed in the Double Take synthetic checks. They are preserved in
 `existing-checks.mjs`; comments and an export list were added. Its original
@@ -94,7 +96,7 @@ method or a delivered Countercase editor. “Pre-existing” means before this
 packaging pass, not an earlier public release. This initial public edition adds
 licence notices and public-facing wording without changing those assertions.
 
-No model was called. No paper, private research record, skill package or project
+Running this example makes no model calls. No paper, private research record, skill package or project
 database is included. The package does not retrieve sources,
 coordinate reviewers, import a notebook export, provide an editor, or verify
 the provenance of a real analysis. Those are not established by this replay.
