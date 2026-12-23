@@ -8,6 +8,12 @@ import { weather, A, B, C, link, last, rowLabelOnly } from './existing-checks.mj
 
 const defaultFixture = new URL('./cases.json', import.meta.url);
 
+function object(value, label) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`${label}: must be an object`);
+  }
+}
+
 function equal(actual, expected, label) {
   try {
     assert.deepEqual(actual, expected);
@@ -20,6 +26,11 @@ function equal(actual, expected, label) {
 export function inspectFixture(fixture) {
   // This is a fixed specimen, not an arbitrary-input importer. These checks
   // tie the readable fixture to the constants in the pre-existing assertions.
+  object(fixture, 'fixture');
+  for (const name of ['rain', 'identity']) {
+    object(fixture[name], name);
+    object(fixture[name].expected, `${name}.expected`);
+  }
   equal(fixture.rain.source_rule, {
     status: 'supplied synthetic example rule',
     timestamp_marks: 'end_of_hour',
@@ -120,7 +131,18 @@ export function renderReport({ rain, identity }) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     if (process.argv.length > 3) throw new Error('Usage: node verify.mjs [fixture.json]');
-    const fixture = JSON.parse(readFileSync(process.argv[2] ?? defaultFixture, 'utf8'));
+    let input;
+    try {
+      input = readFileSync(process.argv[2] ?? defaultFixture, 'utf8');
+    } catch {
+      throw new Error('input file: could not read JSON');
+    }
+    let fixture;
+    try {
+      fixture = JSON.parse(input);
+    } catch {
+      throw new Error('input JSON: malformed');
+    }
     process.stdout.write(`${renderReport(inspectFixture(fixture))}\n`);
   } catch (error) {
     process.stderr.write(`FAIL: ${error.message}\n`);

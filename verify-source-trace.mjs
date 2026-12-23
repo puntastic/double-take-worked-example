@@ -181,6 +181,7 @@ export function renderSourceTraceReport(result) {
     `Declared capture: ${result.record_count} records, ${result.revision_count} revisions; authored synthetic source and finding; no model calls.`,
     '',
     'This checks captured consistency, not authenticity, source truth, private-core execution, automatic review or the grant product.',
+    'It does not compare the meaning or number in the finding text with the source passage.',
     'Recorded digests are compared, not recomputed from these partial projections; this is not cryptographic proof.',
     'No private core, model or external service is invoked by this checker.',
   ].join('\n');

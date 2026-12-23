@@ -58,6 +58,7 @@ test('baseline: the actual CLI and exported functions agree and state the eviden
   assert.match(result.stdout, /changed-source contexts: 0 -> 1/);
   assert.match(result.stdout, /2 records, 3 revisions; authored synthetic source and finding; no model calls/);
   assert.match(result.stdout, /not authenticity, source truth, private-core execution, automatic review or the grant product/);
+  assert.match(result.stdout, /does not compare the meaning or number in the finding text with the source passage/);
   assert.match(result.stdout, /digests are compared, not recomputed.*not cryptographic proof/);
   assert.match(result.stdout, /No private core, model or external service is invoked/);
 });
@@ -74,6 +75,19 @@ test('JSON object key order does not change the result through the optional file
   assert.equal(result.status, 0);
   assert.equal(result.stderr, '');
   assert.equal(result.stdout, run().stdout);
+});
+
+test('structural consistency does not establish semantic agreement with the source', () => {
+  const fixture = structuredClone(baseline);
+  for (const side of ['before', 'after']) {
+    fixture.finding[side].record.content = fixture.finding[side].record.content.replace('12', '999');
+  }
+  // The citation/history structure still agrees. This is deliberately not
+  // another capture or a semantic review of the altered finding.
+  const result = run({ fixture });
+  assert.equal(result.status, 0);
+  assert.equal(result.stderr, '');
+  assert.match(result.stdout, /does not compare the meaning or number/);
 });
 
 test('malformed, missing and malformed-shape inputs fail without exposing input text', () => {

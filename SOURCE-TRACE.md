@@ -30,6 +30,10 @@ The storage, revision and change-notice operations were real local core calls.
 the new source true, the finding false, or the review complete. It makes the
 change visible while preserving the original basis for inspection.
 
+Here, “notice” means a changed-source item returned by a review-context query.
+This capture does not demonstrate a pushed notification, a user-interface alert
+or automatic delivery without that query.
+
 ## Inspect the evidence
 
 The selected response fields are in [source-trace.json](source-trace.json).
@@ -67,8 +71,10 @@ An optional path checks another copy with the same fixed trace shape:
 node verify-source-trace.mjs path/to/source-trace-copy.json
 ```
 
-This is not a general Ath importer. A coherent edited trace can pass these
-consistency checks without being the original capture. The verifier compares recorded digests
+This is not a general Ath importer. A structurally coherent edited trace can pass
+without being the original capture, even if its finding text disagrees with the
+source. The checker does not compare the meaning or number in the finding text
+with the source passage. The verifier compares recorded digests
 for agreement; it cannot recompute the core's record digests from these partial
 projections. The file manifest separately checks the published file bytes.
 Neither check authenticates who produced a capture or protects against someone
