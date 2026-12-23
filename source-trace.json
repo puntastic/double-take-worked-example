@@ -1,0 +1,195 @@
+{
+  "schema": "double-take-source-trace-v1",
+  "capture": {
+    "kind": "selected fields from an actual local core run",
+    "material": "authored synthetic source and finding; no real research records",
+    "model_calls": false,
+    "record_count": 2,
+    "revision_count": 3,
+    "check_boundary": "The public verifier checks this captured trace; it does not rerun or authenticate the private core."
+  },
+  "source": {
+    "before": {
+      "handle": {
+        "digest": "ca902cf69048750322ccff9d929bef5f6e19ad06aa9037ec213dee3af8f70a32",
+        "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+        "revision": 1
+      },
+      "record": {
+        "content": "The sample contained 12 blue tokens.",
+        "title": "Synthetic blue-token count"
+      }
+    },
+    "historical_after": {
+      "handle": {
+        "digest": "ca902cf69048750322ccff9d929bef5f6e19ad06aa9037ec213dee3af8f70a32",
+        "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+        "revision": 1
+      },
+      "record": {
+        "content": "The sample contained 12 blue tokens.",
+        "title": "Synthetic blue-token count"
+      }
+    },
+    "current_after": {
+      "handle": {
+        "digest": "b1c4f058742b478a8bad5782024ea98308ba72d933c881ab07e959027d99d3e1",
+        "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+        "revision": 2
+      },
+      "record": {
+        "content": "After recounting, the sample contained 10 blue tokens.",
+        "title": "Synthetic blue-token count"
+      }
+    }
+  },
+  "finding": {
+    "before": {
+      "handle": {
+        "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+        "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+        "revision": 1
+      },
+      "record": {
+        "content": "The recorded blue-token count was 12. This finding cites the source passage at revision 1.",
+        "relations": [
+          {
+            "context": {
+              "reason": "Based on the supplied synthetic source passage."
+            },
+            "relation": "derived_from",
+            "revision": 1,
+            "target": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d"
+          }
+        ],
+        "title": "A finding with a pinned source"
+      }
+    },
+    "after": {
+      "handle": {
+        "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+        "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+        "revision": 1
+      },
+      "record": {
+        "content": "The recorded blue-token count was 12. This finding cites the source passage at revision 1.",
+        "relations": [
+          {
+            "context": {
+              "reason": "Based on the supplied synthetic source passage."
+            },
+            "relation": "derived_from",
+            "revision": 1,
+            "target": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d"
+          }
+        ],
+        "title": "A finding with a pinned source"
+      }
+    }
+  },
+  "review_context": {
+    "before": {
+      "seed": {
+        "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+        "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+        "revision": 1
+      },
+      "observed_head": {
+        "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+        "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+        "revision": 1
+      },
+      "changed_source_count": 0,
+      "items": [],
+      "complete": true
+    },
+    "after": {
+      "seed": {
+        "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+        "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+        "revision": 1
+      },
+      "observed_head": {
+        "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+        "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+        "revision": 1
+      },
+      "changed_source_count": 1,
+      "items": [
+        {
+          "role": "changed_pinned_source",
+          "link_mode": "pinned",
+          "relation_ref": {
+            "ordinal": 0,
+            "owner": {
+              "digest": "fb3ae5b3bb6806a6d06e2c4839f3230a8d8ca1625964614a4806e55f24cdda04",
+              "id": "b9f5e17a-631c-47e9-85fd-03a39b8fc157",
+              "revision": 1
+            }
+          },
+          "follow": {
+            "digest": "ca902cf69048750322ccff9d929bef5f6e19ad06aa9037ec213dee3af8f70a32",
+            "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+            "op": "open",
+            "revision": 1
+          },
+          "observed_head": {
+            "digest": "b1c4f058742b478a8bad5782024ea98308ba72d933c881ab07e959027d99d3e1",
+            "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+            "revision": 2
+          },
+          "current_read": {
+            "digest": "b1c4f058742b478a8bad5782024ea98308ba72d933c881ab07e959027d99d3e1",
+            "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+            "op": "open",
+            "revision": 2
+          },
+          "changes_request": {
+            "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+            "op": "changes",
+            "since_revision": 1,
+            "to_revision": 2
+          }
+        }
+      ],
+      "complete": true
+    }
+  },
+  "changes": {
+    "before": {
+      "digest": "ca902cf69048750322ccff9d929bef5f6e19ad06aa9037ec213dee3af8f70a32",
+      "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+      "revision": 1
+    },
+    "after": {
+      "digest": "b1c4f058742b478a8bad5782024ea98308ba72d933c881ab07e959027d99d3e1",
+      "id": "b0ddc9f6-6152-4117-88e2-a3ef97bce61d",
+      "revision": 2
+    },
+    "changed_fields": [
+      "content"
+    ],
+    "content_change": {
+      "after": {
+        "complete": true,
+        "end": 41,
+        "shown_end": 41,
+        "start": 0,
+        "text": "After recounting, the sample contained 10"
+      },
+      "before": {
+        "complete": true,
+        "end": 23,
+        "shown_end": 23,
+        "start": 0,
+        "text": "The sample contained 12"
+      },
+      "complete_change": true,
+      "kind": "replace",
+      "leading_context": "",
+      "method": "single_literal_window",
+      "trailing_context": " blue tokens.",
+      "unit": "unicode_code_points"
+    }
+  }
+}
