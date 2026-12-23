@@ -41,10 +41,14 @@ node verify.mjs path/to/cases-copy.json
 That replay remains a **fixed specimen**, not a general importer. Changing an
 input or rule is rejected; it does not calculate an arbitrary new case. Changing
 an expected result alone must fail. The checks do not modify the supplied file.
+Unused outer or section metadata is ignored; the rules, inputs and expected
+results used by the replay remain fixed.
 
 The [source-trace checker](SOURCE-TRACE.md#check-the-captured-trace) has a different
 boundary: it checks a fixed trace shape and its internal relationships.
-A coherent edited trace can pass without being the original recorded capture.
+A structurally coherent edited trace can pass without being the original recorded
+capture, even when the finding text disagrees with its source. The checker does
+not compare their meaning.
 The file manifest checks exact published bytes separately; neither check
 authenticates the private core run.
 
